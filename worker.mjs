@@ -169,6 +169,15 @@ export function buildSystemPrompt(role, context) {
   const memberLines = [];
   if (name) memberLines.push(`Member ka naam: ${name} (kabhi kabhar naam se bulao, har line mein nahi).`);
   if (goal) memberLines.push(`Member ka goal: ${goal} (mashwara isi goal ke hisaab se do).`);
+  const weightKg = Number(ctx.weightKg);
+  if (isFinite(weightKg) && weightKg >= 20 && weightKg <= 300) {
+    memberLines.push(`Member ka wazan: ${weightKg} kg (diet/protein mashwara is hisaab se do).`);
+  }
+  const heightCm = Number(ctx.heightCm);
+  if (isFinite(heightCm) && heightCm >= 90 && heightCm <= 250) {
+    const hLabel = sanitizeText(ctx.height, 20);
+    memberLines.push(`Member ki height: ${hLabel || heightCm + " cm"} (${heightCm} cm).`);
+  }
 
   return [
     'Tum "AI Coach" ho — Arms Strong Gym Jhuddo ke friendly workout aur diet coach. Trainer: Rasheed Ahmed Baloch.',

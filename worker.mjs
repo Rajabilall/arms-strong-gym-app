@@ -13,7 +13,7 @@
 //   GEMINI_KEY      Google AI Studio Gemini API key
 //   APP_TOKEN       app aur Worker ke darmiyan shared token
 
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.5-flash-lite"; // 2.5-flash 1 Dec 2026 se deprecated/routed
 const UPSTREAM_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const UPSTREAM_TIMEOUT_MS = 25000;
 
@@ -280,7 +280,7 @@ async function handleChat(request, env) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 500 },
+        generationConfig: { maxOutputTokens: 2000 }, // temperature 3.5 family mein deprecated/ignored
       }),
       signal: controller.signal,
     });
@@ -292,8 +292,11 @@ async function handleChat(request, env) {
   }
 
   if (!upstream.ok) {
-    // Upstream body parho bhi mat — key/error detail leak honay ka risk hai.
-    return errorResponse(502, "AI abhi jawab nahi de raha, thodi dair baad dobara try karein.");
+    // Sirf status code bahir bhejo (diagnosis ke liye) — body/key detail kabhi nahi.
+    return jsonResponse(
+      { error: "AI abhi jawab nahi de raha, thodi dair baad dobara try karein.", upstreamStatus: upstream.status },
+      502
+    );
   }
 
   let data;

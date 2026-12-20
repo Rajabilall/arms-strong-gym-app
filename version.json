@@ -7,8 +7,8 @@
   },
   "sir": {
     "apk": "https://raw.githubusercontent.com/Rajabilall/arms-strong-gym-app/main/Arms-Strong-Gym.apk",
-    "minVersionCode": 24,
-    "versionCode": 24,
-    "versionName": "2.0.19"
+    "minVersionCode": 25,
+    "versionCode": 25,
+    "versionName": "2.0.20"
   }
 }
